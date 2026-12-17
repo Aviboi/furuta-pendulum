@@ -1,0 +1,280 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="furuta_pendulum">
+  <mujoco>
+    <compiler meshdir="." balanceinertia="false" discardvisual="false" fusestatic="false" />
+  </mujoco>
+  <link name="world" />
+  <link name="base_link">
+    <inertial>
+      <origin xyz="0.000358165204 -3.98634407e-05 0.0211998801" rpy="0 0 0" />
+      <mass value="0.417103725" />
+      <inertia ixx="0.00049546506" ixy="-5.95531062e-09" ixz="9.13508062e-08" iyy="0.000500620803" iyz="-2.10544663e-07" izz="0.00053212023" />
+    </inertial>
+    <visual name="base_disc_visual">
+      <origin xyz="-0 -0 -0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/base_disc.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="base_disc_mat">
+        <color rgba="0.75 0.75 0.78 1" />
+      </material>
+    </visual>
+    <collision name="base_disc_collision">
+      <origin xyz="-0 -0 -0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/base_disc.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <visual name="pedestal_visual">
+      <origin xyz="-0 -0 -0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/pedestal.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="pedestal_mat">
+        <color rgba="0.25 0.45 0.80 1" />
+      </material>
+    </visual>
+    <collision name="pedestal_collision">
+      <origin xyz="-0 -0 -0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/pedestal.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <visual name="cradle_visual">
+      <origin xyz="-0 -0 -0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/cradle.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="cradle_mat">
+        <color rgba="0.25 0.45 0.80 1" />
+      </material>
+    </visual>
+    <visual name="esp32_visual">
+      <origin xyz="-0 -0 -0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/esp32.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="esp32_mat">
+        <color rgba="0.10 0.45 0.20 1" />
+      </material>
+    </visual>
+    <visual name="driver_visual">
+      <origin xyz="-0 -0 -0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/driver.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="driver_mat">
+        <color rgba="0.55 0.10 0.10 1" />
+      </material>
+    </visual>
+    <visual name="dc_jack_visual">
+      <origin xyz="-0 -0 -0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/dc_jack.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="dc_jack_mat">
+        <color rgba="0.15 0.15 0.15 1" />
+      </material>
+    </visual>
+    <visual name="motor_stator_visual">
+      <origin xyz="-0 -0 -0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/motor_stator.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="motor_stator_mat">
+        <color rgba="0.30 0.30 0.32 1" />
+      </material>
+    </visual>
+    <visual name="slip_ring_visual">
+      <origin xyz="-0 -0 -0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/slip_ring.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="slip_ring_mat">
+        <color rgba="0.80 0.65 0.20 1" />
+      </material>
+    </visual>
+    <visual name="motor_screws_visual">
+      <origin xyz="-0 -0 -0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/motor_screws.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="motor_screws_mat">
+        <color rgba="0.50 0.50 0.50 1" />
+      </material>
+    </visual>
+    <visual name="base_screws_visual">
+      <origin xyz="-0 -0 -0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/base_screws.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="base_screws_mat">
+        <color rgba="0.50 0.50 0.50 1" />
+      </material>
+    </visual>
+    <visual name="inserts_visual">
+      <origin xyz="-0 -0 -0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/inserts.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="inserts_mat">
+        <color rgba="0.80 0.60 0.20 1" />
+      </material>
+    </visual>
+  </link>
+  <link name="arm_link">
+    <inertial>
+      <origin xyz="0.00821191166 -1.92698185e-19 -0.00447780737" rpy="0 0 0" />
+      <mass value="0.0807991536" />
+      <inertia ixx="2.52375781e-05" ixy="-2.16132647e-22" ixz="-1.01683649e-05" iyy="4.65835855e-05" iyz="2.44037525e-22" izz="5.43797827e-05" />
+    </inertial>
+    <visual name="motor_rotor_visual">
+      <origin xyz="-0 -0 -0.0853" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/motor_rotor.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="motor_rotor_mat">
+        <color rgba="0.20 0.20 0.22 1" />
+      </material>
+    </visual>
+    <visual name="arm_visual">
+      <origin xyz="-0 -0 -0.0853" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/arm.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="arm_mat">
+        <color rgba="0.90 0.45 0.10 1" />
+      </material>
+    </visual>
+    <collision name="arm_collision">
+      <origin xyz="-0 -0 -0.0853" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/arm.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <visual name="encoder_cover_visual">
+      <origin xyz="-0 -0 -0.0853" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/encoder_cover.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="encoder_cover_mat">
+        <color rgba="0.90 0.45 0.10 1" />
+      </material>
+    </visual>
+    <visual name="encoder_pcb_visual">
+      <origin xyz="-0 -0 -0.0853" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/encoder_pcb.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="encoder_pcb_mat">
+        <color rgba="0.10 0.50 0.25 1" />
+      </material>
+    </visual>
+    <visual name="bearing_in_visual">
+      <origin xyz="-0 -0 -0.0853" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/bearing_in.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="bearing_in_mat">
+        <color rgba="0.70 0.70 0.75 1" />
+      </material>
+    </visual>
+    <visual name="bearing_out_visual">
+      <origin xyz="-0 -0 -0.0853" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/bearing_out.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="bearing_out_mat">
+        <color rgba="0.70 0.70 0.75 1" />
+      </material>
+    </visual>
+    <visual name="arm_screws_visual">
+      <origin xyz="-0 -0 -0.0853" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/arm_screws.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="arm_screws_mat">
+        <color rgba="0.50 0.50 0.50 1" />
+      </material>
+    </visual>
+  </link>
+  <link name="pendulum_link">
+    <inertial>
+      <origin xyz="0.0603203948 -1.10746122e-13 -0.0296359689" rpy="0 0 0" />
+      <mass value="0.0187237774" />
+      <inertia ixx="1.52099582e-05" ixy="-4.69883925e-18" ixz="9.31469369e-07" iyy="1.57199117e-05" iyz="6.14350339e-17" izz="6.1984646e-07" />
+    </inertial>
+    <visual name="magnet_visual">
+      <origin xyz="-0 -0 -0.0983" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/magnet.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="magnet_mat">
+        <color rgba="0.40 0.40 0.45 1" />
+      </material>
+    </visual>
+    <visual name="spindle_visual">
+      <origin xyz="-0 -0 -0.0983" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/spindle.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="spindle_mat">
+        <color rgba="0.70 0.70 0.72 1" />
+      </material>
+    </visual>
+    <collision name="spindle_collision">
+      <origin xyz="-0 -0 -0.0983" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/spindle.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <visual name="hub_visual">
+      <origin xyz="-0 -0 -0.0983" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/hub.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="hub_mat">
+        <color rgba="0.75 0.75 0.78 1" />
+      </material>
+    </visual>
+    <collision name="hub_collision">
+      <origin xyz="-0 -0 -0.0983" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/hub.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+    <visual name="rod_visual">
+      <origin xyz="-0 -0 -0.0983" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/rod.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="rod_mat">
+        <color rgba="0.85 0.85 0.20 1" />
+      </material>
+    </visual>
+    <collision name="rod_collision">
+      <origin xyz="-0 -0 -0.0983" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/rod.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="world_fixed" type="fixed">
+    <parent link="world" />
+    <child link="base_link" />
+  </joint>
+  <joint name="arm_joint" type="continuous">
+    <parent link="base_link" />
+    <child link="arm_link" />
+    <origin xyz="0 0 0.0853" rpy="0 0 0" />
+    <axis xyz="0 0 1" />
+    <dynamics damping="0.0005" friction="0" />
+  </joint>
+  <joint name="pendulum_joint" type="continuous">
+    <parent link="arm_link" />
+    <child link="pendulum_link" />
+    <origin xyz="0 0 0.013" rpy="0 0 0" />
+    <axis xyz="1 0 0" />
+    <dynamics damping="0.00002" friction="0" />
+  </joint>
+</robot>

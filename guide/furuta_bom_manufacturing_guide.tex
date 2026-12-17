@@ -1,0 +1,165 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=22mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,booktabs,longtable,tabularx,array,graphicx,enumitem,fancyhdr,xcolor,amsmath,amssymb,pdflscape,hyperref,caption}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black}
+\newcommand{\dia}{\ensuremath{\varnothing}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{FUR-000 Rev A}\fancyhead[R]{Desk Furuta pendulum: BOM and manufacturing guide}\fancyfoot[C]{\thepage}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\title{Desk Furuta Pendulum\\[2pt]\large Formal Bill of Materials and Manufacturing Guide\\[2pt]\normalsize Document FUR-000-G, Rev A, design v4, 2026-12-17}
+\author{Prepared for Avram Dreyer}
+\date{}
+\begin{document}
+\maketitle
+\tableofcontents
+
+\section{Scope and drawing set}
+This guide covers every machined or printed part of the desk-sized Furuta (rotary inverted) pendulum driven by a GM4108H gimbal motor, the purchased parts, the assembly sequence and the checks to do on arrival. All dimensions are mm. Drawings are third-angle projection, A3, in DWG (AutoCAD R2000 format, written through LibreDWG) with DXF copies. Dimensions are drawn as lines, arrows and text rather than native dimension entities, because the DWG writer cannot store those; edit them as plain geometry.
+
+\begin{tabularx}{\linewidth}{l l Y l}\toprule
+Drawing & Part & Process & Mass (CAD)\\\midrule
+FUR-000 (2 sheets) & Assembly and BOM & Assembly & 516.6 g\\
+FUR-100 & Base disc \dia120$\times$8 & Turn or mill, 6061 Al & 243.2 g\\
+FUR-110 & Pedestal & FDM, PLA, printed inverted & 55.2 g\\
+FUR-120 & ESP32 cradle & FDM, PLA & 8.2 g\\
+FUR-200 & Rotor arm & FDM, PLA, upright, bearing seats reamed & 16.2 g\\
+FUR-210 & Encoder cover & FDM, PLA, closed top on bed & 4.2 g\\
+FUR-300 & Spindle \dia3 & Turn or grind, 304 stainless & 1.2 g\\
+FUR-310 & Pendulum hub & Mill, drill, tap, 6061 Al & 3.2 g\\
+FUR-320 & Pendulum rod \dia5$\times$89.5 & Cut to length, steel (or carbon) rod & 13.8 g\\\bottomrule
+\end{tabularx}
+
+Coordinates: $z$ is up along the motor axis, the arm points along $+x$ at angle zero, and the pendulum hangs down. The spindle axis is at $z=98.3$.
+
+\section{Design review: what would have stopped it working, and what was changed}
+The CAD (v3) was checked for interference (static, 22 parts, and a 0--355$^\circ$ sweep of the pendulum against the base and arm), wall thickness, printability and function. Findings and the v4 changes:
+
+\begin{longtable}{p{6mm} p{40mm} p{48mm} p{44mm}}\toprule
+\# & Finding & Consequence & Action in v4\\\midrule\endhead
+1 & Arm centre hole \dia8.5 left a 0.65 mm web to each M2 rotor hole. & Web cannot be printed reliably; arm would crack at the screws. & Centre hole \dia6 (wire exit only); minimum arm wall 1.9 mm. Slip ring now sits 0.5 mm below the rotor face so nothing rubs the arm.\\
+2 & Pedestal top-plate hole \dia14. & The motor lead exit position is not published; leads and slip-ring wires could be pinched or blocked. & Relief enlarged to \dia24.\\
+3 & MT6701 board was held only by a 1.1 mm pocket. & Board can shift or tilt, changing the magnet gap and angle reading. & Two clamp ribs added in the cover (0.1 mm clearance per face), wire exit gap kept.\\
+4 & Steel spindle and steel 623 bearings sit about 1.15 mm from the magnet. & A steel spindle distorts the field at the chip, giving angle error. & Spindle changed to non-magnetic 304 stainless. The bearings stay magnetic, so verify field strength and linearity (section~\ref{sec:test}).\\
+5 & ESP32 pins and rails collided; USB slot too low. & Board would not seat; USB connector blocked. & Cradle rebuilt (rails between header rows, guides, stops); board raised 3 mm; USB slot moved up 3 mm.\\
+6 & Hub stock called out as 14 mm aluminium bar. & Hub is 12$\times$10$\times$12 mm. & 12$\times$10 mm 6061 flat bar. The BOM sheet row is corrected to match.\\
+7 & Slip ring has no published mounting feature. & Housing could spin with the rotor and tear its wires. & Retention method defined (section~\ref{sec:slip}); confirm which end is the housing on arrival.\\
+8 & Printed bearing seats, bores and press fits. & FDM shrinks holes; \dia10 seats come out tight or loose. & Print seats \dia9.8 and ream to \dia10 H8; same for other precision bores.\\
+\bottomrule\end{longtable}
+
+Verified on v4: no pairwise interference above 0.02 mm$^3$ among 22 parts; no collision over a full pendulum revolution; total mass 516.6 g in CAD and in the URDF loaded in MuJoCo. The arm inertia in CAD is 1.6\% above the value used in the earlier simulation, and the simulation was not re-run for v4.
+
+\section{Bill of materials}
+Prices are those in the project BOM sheet (listed 2026-12-17 or estimated, as marked there). The sheet totals \$119.37 for everything and \$97.37 for items not marked ``may own''; iFlight shipping is extra.
+\begin{longtable}{r r p{52mm} p{24mm} p{23mm} r}\toprule
+Item & Qty & Description & Material & Drawing / source & Unit \$\\\midrule\endhead
+1 & 1 & Base disc \dia120$\times$8, 3 counterbored holes & 6061-T6 Al & FUR-100 (shop stock) & 0\\
+2 & 1 & Pedestal & PLA & FUR-110 & \\
+3 & 1 & ESP32 cradle & PLA & FUR-120 & \\
+4 & 1 & Rotor arm & PLA & FUR-200 & \\
+5 & 1 & Encoder cover & PLA & FUR-210 & 3 (PLA, all)\\
+6 & 1 & Spindle \dia3$\times$20.65 & 304 stainless & FUR-300 & \\
+7 & 1 & Pendulum hub & 6061 Al & FUR-310 & \\
+8 & 1 & Pendulum rod \dia5$\times$89.5 & steel or carbon rod & FUR-320 & 3 (rod, bar, shaft)\\
+9 & 1 & GM4108H-120T gimbal motor, AS5048A (unused) & -- & iFlight & 48.39\\
+10 & 1 & Slip ring 7.9$\times$25, 8 wire & -- & iFlight & 15.00\\
+11 & 1 & ESP32-DevKitC-32E (54.4$\times$27.9) & -- & clone & 6.00\\
+12 & 1 & SimpleFOC Mini v1 (DRV8313) & -- & clone & 6.51\\
+13 & 1 & MT6701 encoder module, SSI & -- & eBay (+\$5.75 ship) & 8.72\\
+14 & 1 & Magnet \dia6$\times$2.5 diametric & N35 NdFeB & Radial Magnets 9042 & 2.00\\
+15 & 2 & Bearing 623ZZ, 3$\times$10$\times$4 & chrome steel & RS 623-2Z or pack & 5.00 (pack)\\
+16 & 1 & Panel DC jack and switch & -- & stock & 3.00\\
+17 & 4 & Screw M3$\times$10 ISO 4762 (motor) & steel & stock & \\
+18 & 3 & Screw M3$\times$10 ISO 4762 (base) & steel & stock & 5.00 (all\\
+19 & 3 & Heat-set insert M3, 5.7 long & brass & stock & screws and\\
+20 & 2 & Screw M2$\times$8 ISO 4762 (arm) & steel & stock & inserts)\\
+21 & 2 & Set screw M2$\times$3 (hub) & steel & stock & \\
+22 & 1 & 12 V 2 A supply & -- & stock & 8.00\\
+-- & -- & Consumables: CA glue, retaining compound, 4 adhesive rubber feet, hook-up wire & -- & stock & --\\
+\bottomrule\end{longtable}
+Items 1--20 match the numbering on drawing FUR-000 sheet 2; items 21 and 22 are extra. Items 9 and 10 are modelled from vendor envelopes only; check them on arrival (section~\ref{sec:arrival}).
+
+\section{Manufacturing instructions}
+\subsection{General}
+Machined parts follow ISO 2768-mK, break all edges 0.2 max. Printed parts: 0.2 mm layers, 0.4 mm nozzle, 4 walls, 40\% gyroid infill, general tolerance $\pm$0.2. Print in PLA; PETG is fine if you ream. Check each part against its drawing before assembly.
+
+\subsection{FUR-100 Base disc (6061 Al)}
+Turn \dia120$\times$8 from stock (or laser cut and face). Drill 3$\times$\dia3.4 through on a \dia59 bolt circle at 90$^\circ$, 225$^\circ$, 315$^\circ$ (positions $(0,29.5)$, $(-20.86,-20.86)$, $(20.86,-20.86)$). Counterbore \dia6.2 to 3.2 deep from the \textbf{bottom} face so screw heads are flush underneath. Top face flat to 0.05 (it carries the pedestal). Clear anodise or leave bare.
+
+\subsection{FUR-300 Spindle (304 stainless)}
+Turn or grind \dia3 h6 by 20.65 $\pm$0.1, Ra 0.8, ends square, break edges. It must slide into the 623 bores without play. Use 304, not 303 or carbon steel if you can avoid it, to keep the magnet field clean. The magnet is bonded to the left end face with CA or epoxy: degrease both, centre the magnet, and keep the glue out of the bearing. The \dia6 magnet on a \dia3 face is a small bond area; it carries only the magnet's own weight and the field torque, but do not knock it.
+
+\subsection{FUR-310 Hub (6061 Al, 12$\times$10 bar)}
+Cut a block 12 long (along the arm direction $x$), 10 wide and 12 tall from 12$\times$10 bar; the boss makes it 13 long overall. Sequence:
+\begin{enumerate}[nosep]
+\item Face to length 12 (body) and turn or mill the \dia5$\times$1 boss on the spindle end, so the overall length is 13.
+\item Drill and ream the spindle bore \dia3 H7, 5.5 deep, on the axis at mid-height (6 from the faces).
+\item Drill and ream the rod bore \dia5 H7, 10.5 deep, blind, from the bottom face, centred 7 from the body face, square to the spindle bore within 0.05.
+\item Drill \dia1.6 and tap M2$\times$0.4: vertical hole from the top at 3.25 from the spindle end face, through into the spindle bore; horizontal hole from the free end face, 2 below the spindle axis, 2.5 deep into the rod bore.
+\item Deburr, then fit M2 set screws.
+\end{enumerate}
+Mount the rod with retaining compound plus the set screw so it cannot walk when swinging.
+
+\subsection{FUR-320 Rod (\dia5$\times$89.5)}
+Cut drill rod or silver steel to 89.5 $\pm$0.2, square the ends, chamfer 0.3. Keep it straight to 0.1 over its length. A carbon rod is a drop-in if it is a true \dia5 and you fit it with epoxy; the CAD mass (13.8 g) assumes steel.
+
+\subsection{FUR-110 Pedestal (PLA)}
+Print inverted, with the top plate on the bed, no supports (measured overhang area 199 mm$^2$ inverted versus 3022 mm$^2$ upright). It is 45 tall and watertight in the CAD mesh. After printing: press M3 heat-set inserts (5.7 long) into the three \dia4 holes from the bottom face using a soldering iron at the filament maker's temperature; clear the four \dia3.4 motor holes and the \dia24 relief; test-fit the USB slot (12 wide, 10 high, 9 above the bottom face) and the DC jack hole \dia8.4 at 12 above the bottom face. The SimpleFOC Mini drops onto the four posts (3$\times$3, 1.2 lip) under the top plate. Motor screws M3$\times$10 pass through the plate (5 thick): length rule is plate 5 plus (measured thread depth $-$ 1 mm); the assumed depth is 5 mm, so confirm on arrival.
+
+\subsection{FUR-120 ESP32 cradle (PLA)}
+Print upright, no supports. The board rests on two rails between the header rows with the pins hanging down; side guides and end stops locate it with small clearances. Glue the cradle inside the pedestal opening on the base disc with CA glue after test-fitting the ESP32 and the USB slot.
+
+\subsection{FUR-200 Rotor arm (PLA)}
+Print upright (tower on top, flat plate on the bed). Print the bearing seats at \dia9.8 and ream both to \dia10 H8 with the arm clamped, the two seats on one axis (0.15). Check the \dia6 centre hole, the two \dia2.2 holes (M2 screws on $y=\pm6$), the wire channel (4$\times$2) and the PCB slot (1.8$\times$20.2$\times$1.1). Press a 623ZZ into each seat with a drop of retaining compound.
+
+\subsection{FUR-210 Encoder cover (PLA)}
+Print with the closed top on the bed, open side up, no supports. The ribs clamp the MT6701 board: seat the board first, then bond the cover to the arm with CA glue, keeping the open face on the arm and the \dia8 hole concentric with the spindle. Do not use screws; the part is only 1.5 mm thick.
+
+\subsection{Slip ring retention}\label{sec:slip}
+The vendor gives only \dia7.9$\times$25 and eight wires. Bond the housing into the \dia8 rotor bore, with only 0.05 mm radial clearance per side (check the fit first), run the housing-end wires into the arm channel, and anchor the shaft-end wires to the pedestal through the \dia24 relief hole. Confirm which end is the housing before gluing.
+
+\section{Assembly sequence}
+\begin{enumerate}[nosep]
+\item Install heat-set inserts in the pedestal; fit the SimpleFOC Mini on its posts.
+\item Fit the ESP32 in the cradle; glue the cradle on the base disc; fix the pedestal to the disc from below with three M3$\times$10 screws.
+\item Fit the DC jack through its hole; fix the motor stator to the pedestal top with four M3$\times$10.
+\item Pass the slip ring through the motor hollow shaft and fit it per section~\ref{sec:slip}.
+\item Fit the arm on the rotor with two M2$\times$8; press the 623 bearings in the arm; seat the MT6701 board and bond the cover.
+\item Bond the magnet to the spindle, slide the spindle through the bearings, fit the hub and set the magnet gap; lock the hub set screw on the spindle.
+\item Fit the rod in the hub with retaining compound and the set screw; fit rubber feet under the base; wire the motor, encoder and power.
+\end{enumerate}
+
+\section{Checks on arrival and open data conflicts}\label{sec:arrival}
+\begin{tabularx}{\linewidth}{l Y}\toprule
+Item & What to measure\\\midrule
+Motor height & Sources disagree: 22.7 mm versus 32.3 mm (CAD uses 32.3). Shift pedestal height if different.\\
+Hollow shaft bore & Vendor \dia8; one forum post says \dia15. The slip ring (\dia7.9) needs the bore.\\
+Stator holes & 38 mm bolt circle assumed; another listing implies a 27 mm square pattern. Thread depth assumed 5 mm.\\
+Rotor holes & M2 pattern on $y=\pm6$ assumed.\\
+MT6701 board & Size and holes unlisted; CAD assumes 20$\times$20.\\
+ESP32 and SimpleFOC Mini & Check fit in cradle and on posts.\\
+Slip ring & Which end is the housing; whether it has a flange.\\\bottomrule
+\end{tabularx}
+
+\section{Function tests}\label{sec:test}
+\begin{enumerate}[nosep]
+\item Magnet gap: 1.0 mm when the hub boss rests on the outer bearing, 2.15 mm when the magnet rests on the inner ring. Magnet attraction pulls the spindle toward the inner bearing; set the gap in the middle of the chip's recommended range.
+\item Read the MT6701 magnetic-field status flags through a full turn. Rotate by hand and plot angle against a reference mark every 30$^\circ$ for linearity, since the bearings are still magnetic.
+\item Spin the arm by hand: slip ring and wires must not bind over several turns.
+\item Check the spindle runs freely with no end play and the pendulum swings without touching the arm (clear over 0--355$^\circ$ in CAD).
+\end{enumerate}
+
+\appendix
+\section{Drawing sheet previews}
+\newcommand{\sheet}[2]{\clearpage\begin{center}\includegraphics[width=\linewidth]{figs/#1.png}\\[2pt]\small #2\end{center}}
+\sheet{FUR-000-1_assembly}{FUR-000 sheet 1: assembly}
+\sheet{FUR-000-2_assembly_bom}{FUR-000 sheet 2: bill of materials}
+\sheet{FUR-100_base_disc}{FUR-100 base disc}
+\sheet{FUR-110_pedestal}{FUR-110 pedestal}
+\sheet{FUR-120_cradle}{FUR-120 ESP32 cradle}
+\sheet{FUR-200_arm}{FUR-200 rotor arm}
+\sheet{FUR-210_encoder_cover}{FUR-210 encoder cover}
+\sheet{FUR-300_spindle}{FUR-300 spindle}
+\sheet{FUR-310_hub}{FUR-310 pendulum hub}
+\sheet{FUR-320_rod}{FUR-320 pendulum rod}
+\end{document}

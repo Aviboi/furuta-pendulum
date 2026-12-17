@@ -1,0 +1,9 @@
+.cache/
+__pycache__/
+*.aux
+*.log
+*.out
+*.toc
+furuta_ws/build/
+furuta_ws/install/
+furuta_ws/log/

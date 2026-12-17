@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.8)
+project(furuta_description)
+find_package(ament_cmake REQUIRED)
+install(DIRECTORY urdf meshes config launch DESTINATION share/${PROJECT_NAME})
+install(PROGRAMS scripts/furuta_controller.py DESTINATION lib/${PROJECT_NAME})
+ament_package()
